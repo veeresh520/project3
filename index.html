@@ -19,22 +19,34 @@ code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 pre code{overflow-wrap:normal}
 button{position:absolute;top:8px;right:8px;padding:4px 12px;background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:6px;cursor:pointer}
 .top{position:fixed;right:16px;bottom:16px;background:#21262d;border:1px solid #30363d;border-radius:20px;padding:6px 14px;text-decoration:none}
+.cmd{color:#ffa657}.sub{color:#d2a8ff}.f{color:#79c0ff}.s{color:#a5d6ff}.k{color:#ff7b72}.c{color:#8b949e}
+button{background:#238636;border-color:#2ea043;color:#fff;font:600 14px system-ui,sans-serif;padding:6px 16px}
+button:hover{background:#2ea043}
+nav{display:none}
+@media(min-width:1000px){
+.wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;max-width:1200px;margin:auto;padding:0 24px}
+main{max-width:none;width:100%;padding-top:32px}
+nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:32px 0}
+nav a{text-decoration:none;color:#8b949e;padding:3px 8px;border-radius:6px}
+nav a:hover{background:#161b22;color:#e6edf3}
+pre{font-size:15px}
+}
 </style>
 </head>
 <body>
-<main>
+<div class="wrap"><nav><b>Contents</b><a href="#">Setup</a><a href="#experiment-1">Experiment 1</a><a href="#experiment-2">Experiment 2</a><a href="#experiment-3">Experiment 3</a><a href="#experiment-4">Experiment 4</a><a href="#experiment-5">Experiment 5</a><a href="#experiment-6">Experiment 6</a><a href="#experiment-7">Experiment 7</a><a href="#experiment-8">Experiment 8</a><a href="#experiment-9">Experiment 9</a><a href="#experiment-10">Experiment 10</a><a href="#experiment-11">Experiment 11</a><a href="#experiment-12">Experiment 12</a></nav><main>
 <h1>Git Lab Experiments</h1>
 <h2>Setup on a college computer</h2>
 <h3>1. Log out the old account</h3>
-<pre><code class="language-bash">git config --global --unset-all user.name
-git config --global --unset-all user.email
-printf &quot;protocol=https\nhost=github.com\n\n&quot; | git credential reject
+<pre><code><span class="cmd">git</span> <span class="sub">config</span> <span class="f">--global</span> <span class="f">--unset-all</span> user.name
+<span class="cmd">git</span> <span class="sub">config</span> <span class="f">--global</span> <span class="f">--unset-all</span> user.email
+<span class="cmd">printf</span> <span class="s">"protocol=https\nhost=github.com\n\n"</span> <span class="k">|</span> <span class="cmd">git</span> <span class="sub">credential</span> reject
 </code></pre>
 <p>No output is normal. If the old account still shows up, open Control Panel &gt; Credential Manager &gt; Windows Credentials and remove <code>git:https://github.com</code>. In the browser, sign out of github.com.</p>
 <h3>2. Add my details</h3>
-<pre><code class="language-bash">git config --global user.name &quot;veeresh520&quot;
-git config --global user.email &quot;167700794+veeresh520@users.noreply.github.com&quot;
-git config --global --list
+<pre><code><span class="cmd">git</span> <span class="sub">config</span> <span class="f">--global</span> user.name <span class="s">"veeresh520"</span>
+<span class="cmd">git</span> <span class="sub">config</span> <span class="f">--global</span> user.email <span class="s">"167700794+veeresh520@users.noreply.github.com"</span>
+<span class="cmd">git</span> <span class="sub">config</span> <span class="f">--global</span> <span class="f">--list</span>
 </code></pre>
 <h3>3. Before leaving</h3>
 <p>Run step 1 again and sign out of github.com.</p>
@@ -55,219 +67,219 @@ git config --global --list
 </ul>
 <h2 id="experiment-1">Experiment 1</h2>
 <p><strong>Initialize a repo, add and commit a file</strong></p>
-<pre><code class="language-bash">cd ~
-mkdir exp1 &amp;&amp; cd exp1
-git init
-echo &quot;hello git&quot; &gt; lab1.txt
-git status
-git add lab1.txt
-git commit -m &quot;add lab1.txt&quot;
-git --no-pager log
+<pre><code><span class="cmd">cd</span> ~
+<span class="cmd">mkdir</span> exp1 <span class="k">&amp;&amp;</span> <span class="cmd">cd</span> exp1
+<span class="cmd">git</span> <span class="sub">init</span>
+<span class="cmd">echo</span> <span class="s">"hello git"</span> <span class="k">&gt;</span> lab1.txt
+<span class="cmd">git</span> <span class="sub">status</span>
+<span class="cmd">git</span> <span class="sub">add</span> lab1.txt
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"add lab1.txt"</span>
+<span class="cmd">git</span> <span class="f">--no-pager</span> <span class="sub">log</span>
 </code></pre>
 <h2 id="experiment-2">Experiment 2</h2>
 <p><strong>Create files, branch and merge</strong></p>
-<pre><code class="language-bash">cd ~
-mkdir exp2 &amp;&amp; cd exp2
-git init
-echo &quot;hello&quot; &gt; file.txt
-git add .
-git commit -m &quot;first commit&quot;
-git branch -M main
-git branch b1
-git branch b2
-git branch
-git checkout b1
-echo &quot;in branch b1&quot; &gt; b1.txt
-git add .
-git commit -m &quot;commit in b1&quot;
-git checkout b2
-echo &quot;in branch b2&quot; &gt; b2.txt
-git add .
-git commit -m &quot;commit in b2&quot;
-git checkout main
-git merge b1 --no-edit
-git merge b2 --no-edit
-git branch -d b1
-git branch -d b2
-git status
-git --no-pager log --oneline --graph
+<pre><code><span class="cmd">cd</span> ~
+<span class="cmd">mkdir</span> exp2 <span class="k">&amp;&amp;</span> <span class="cmd">cd</span> exp2
+<span class="cmd">git</span> <span class="sub">init</span>
+<span class="cmd">echo</span> <span class="s">"hello"</span> <span class="k">&gt;</span> file.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"first commit"</span>
+<span class="cmd">git</span> <span class="sub">branch</span> <span class="f">-M</span> main
+<span class="cmd">git</span> <span class="sub">branch</span> b1
+<span class="cmd">git</span> <span class="sub">branch</span> b2
+<span class="cmd">git</span> <span class="sub">branch</span>
+<span class="cmd">git</span> <span class="sub">checkout</span> b1
+<span class="cmd">echo</span> <span class="s">"in branch b1"</span> <span class="k">&gt;</span> b1.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"commit in b1"</span>
+<span class="cmd">git</span> <span class="sub">checkout</span> b2
+<span class="cmd">echo</span> <span class="s">"in branch b2"</span> <span class="k">&gt;</span> b2.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"commit in b2"</span>
+<span class="cmd">git</span> <span class="sub">checkout</span> main
+<span class="cmd">git</span> <span class="sub">merge</span> b1 <span class="f">--no-edit</span>
+<span class="cmd">git</span> <span class="sub">merge</span> b2 <span class="f">--no-edit</span>
+<span class="cmd">git</span> <span class="sub">branch</span> <span class="f">-d</span> b1
+<span class="cmd">git</span> <span class="sub">branch</span> <span class="f">-d</span> b2
+<span class="cmd">git</span> <span class="sub">status</span>
+<span class="cmd">git</span> <span class="f">--no-pager</span> <span class="sub">log</span> <span class="f">--oneline</span> <span class="f">--graph</span>
 </code></pre>
 <h2 id="experiment-3">Experiment 3</h2>
 <p><strong>Stash changes, switch branches, apply the stash</strong></p>
-<pre><code class="language-bash">cd ~
-mkdir exp3 &amp;&amp; cd exp3
-git init
-echo &quot;hello&quot; &gt; file.txt
-git add .
-git commit -m &quot;first commit&quot;
-git branch -M main
-git checkout -b feature
-echo &quot;work in progress&quot; &gt;&gt; file.txt
-git stash
-git stash list
-git checkout main
-git checkout feature
-git stash pop
-git status
+<pre><code><span class="cmd">cd</span> ~
+<span class="cmd">mkdir</span> exp3 <span class="k">&amp;&amp;</span> <span class="cmd">cd</span> exp3
+<span class="cmd">git</span> <span class="sub">init</span>
+<span class="cmd">echo</span> <span class="s">"hello"</span> <span class="k">&gt;</span> file.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"first commit"</span>
+<span class="cmd">git</span> <span class="sub">branch</span> <span class="f">-M</span> main
+<span class="cmd">git</span> <span class="sub">checkout</span> <span class="f">-b</span> feature
+<span class="cmd">echo</span> <span class="s">"work in progress"</span> <span class="k">&gt;&gt;</span> file.txt
+<span class="cmd">git</span> <span class="sub">stash</span>
+<span class="cmd">git</span> <span class="sub">stash</span> list
+<span class="cmd">git</span> <span class="sub">checkout</span> main
+<span class="cmd">git</span> <span class="sub">checkout</span> feature
+<span class="cmd">git</span> <span class="sub">stash</span> pop
+<span class="cmd">git</span> <span class="sub">status</span>
 </code></pre>
 <h2 id="experiment-4">Experiment 4</h2>
 <p><strong>Clone a remote repository</strong></p>
-<pre><code class="language-bash">cd ~
-mkdir exp4 &amp;&amp; cd exp4
-git clone https://github.com/octocat/Hello-World.git
-cd Hello-World
-ls
-git remote -v
+<pre><code><span class="cmd">cd</span> ~
+<span class="cmd">mkdir</span> exp4 <span class="k">&amp;&amp;</span> <span class="cmd">cd</span> exp4
+<span class="cmd">git</span> <span class="sub">clone</span> https://github.com/octocat/Hello-World.git
+<span class="cmd">cd</span> Hello-World
+<span class="cmd">ls</span>
+<span class="cmd">git</span> <span class="sub">remote</span> <span class="f">-v</span>
 </code></pre>
 <h2 id="experiment-5">Experiment 5</h2>
 <p><strong>Fetch and rebase onto the remote branch</strong></p>
-<pre><code class="language-bash">cd ~
-mkdir exp5 &amp;&amp; cd exp5
-# a local folder acts as the remote, so no token is needed
-git init --bare remote.git
-git clone remote.git mine
-cd mine
-echo &quot;hello&quot; &gt; file.txt
-git add .
-git commit -m &quot;first commit&quot;
-git branch -M main
-git push -u origin main
-cd ..
-git clone -b main remote.git friend
-cd friend
-echo &quot;friend change&quot; &gt; friend.txt
-git add .
-git commit -m &quot;friend commit&quot;
-git push origin main
-cd ../mine
-echo &quot;my change&quot; &gt; mine.txt
-git add .
-git commit -m &quot;my commit&quot;
-git fetch origin
-git rebase origin/main
-git --no-pager log --oneline
+<pre><code><span class="cmd">cd</span> ~
+<span class="cmd">mkdir</span> exp5 <span class="k">&amp;&amp;</span> <span class="cmd">cd</span> exp5
+<span class="c"># a local folder acts as the remote, so no token is needed</span>
+<span class="cmd">git</span> <span class="sub">init</span> <span class="f">--bare</span> remote.git
+<span class="cmd">git</span> <span class="sub">clone</span> remote.git mine
+<span class="cmd">cd</span> mine
+<span class="cmd">echo</span> <span class="s">"hello"</span> <span class="k">&gt;</span> file.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"first commit"</span>
+<span class="cmd">git</span> <span class="sub">branch</span> <span class="f">-M</span> main
+<span class="cmd">git</span> <span class="sub">push</span> <span class="f">-u</span> origin main
+<span class="cmd">cd</span> ..
+<span class="cmd">git</span> <span class="sub">clone</span> <span class="f">-b</span> main remote.git friend
+<span class="cmd">cd</span> friend
+<span class="cmd">echo</span> <span class="s">"friend change"</span> <span class="k">&gt;</span> friend.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"friend commit"</span>
+<span class="cmd">git</span> <span class="sub">push</span> origin main
+<span class="cmd">cd</span> ../mine
+<span class="cmd">echo</span> <span class="s">"my change"</span> <span class="k">&gt;</span> mine.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"my commit"</span>
+<span class="cmd">git</span> <span class="sub">fetch</span> origin
+<span class="cmd">git</span> <span class="sub">rebase</span> origin/main
+<span class="cmd">git</span> <span class="f">--no-pager</span> <span class="sub">log</span> <span class="f">--oneline</span>
 </code></pre>
 <h2 id="experiment-6">Experiment 6</h2>
 <p><strong>Merge feature-branch into master with a custom message</strong></p>
-<pre><code class="language-bash">cd ~
-mkdir exp6 &amp;&amp; cd exp6
-git init
-echo &quot;hello&quot; &gt; file.txt
-git add .
-git commit -m &quot;first commit&quot;
-git branch -M master
-git checkout -b feature-branch
-echo &quot;in feature branch&quot; &gt; feature.txt
-git add .
-git commit -m &quot;feature work&quot;
-git checkout master
-git merge --no-ff feature-branch -m &quot;Merged feature-branch into master&quot;
-git --no-pager log --oneline --graph
+<pre><code><span class="cmd">cd</span> ~
+<span class="cmd">mkdir</span> exp6 <span class="k">&amp;&amp;</span> <span class="cmd">cd</span> exp6
+<span class="cmd">git</span> <span class="sub">init</span>
+<span class="cmd">echo</span> <span class="s">"hello"</span> <span class="k">&gt;</span> file.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"first commit"</span>
+<span class="cmd">git</span> <span class="sub">branch</span> <span class="f">-M</span> master
+<span class="cmd">git</span> <span class="sub">checkout</span> <span class="f">-b</span> feature-branch
+<span class="cmd">echo</span> <span class="s">"in feature branch"</span> <span class="k">&gt;</span> feature.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"feature work"</span>
+<span class="cmd">git</span> <span class="sub">checkout</span> master
+<span class="cmd">git</span> <span class="sub">merge</span> <span class="f">--no-ff</span> feature-branch <span class="f">-m</span> <span class="s">"Merged feature-branch into master"</span>
+<span class="cmd">git</span> <span class="f">--no-pager</span> <span class="sub">log</span> <span class="f">--oneline</span> <span class="f">--graph</span>
 </code></pre>
 <h2 id="experiment-7">Experiment 7</h2>
 <p><strong>Create a lightweight tag v1.0</strong></p>
-<pre><code class="language-bash">cd ~
-mkdir exp7 &amp;&amp; cd exp7
-git init
-echo &quot;hello&quot; &gt; file.txt
-git add .
-git commit -m &quot;first commit&quot;
-git branch -M main
-git tag v1.0
-git tag
-git --no-pager show v1.0
+<pre><code><span class="cmd">cd</span> ~
+<span class="cmd">mkdir</span> exp7 <span class="k">&amp;&amp;</span> <span class="cmd">cd</span> exp7
+<span class="cmd">git</span> <span class="sub">init</span>
+<span class="cmd">echo</span> <span class="s">"hello"</span> <span class="k">&gt;</span> file.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"first commit"</span>
+<span class="cmd">git</span> <span class="sub">branch</span> <span class="f">-M</span> main
+<span class="cmd">git</span> <span class="sub">tag</span> v1.0
+<span class="cmd">git</span> <span class="sub">tag</span>
+<span class="cmd">git</span> <span class="f">--no-pager</span> <span class="sub">show</span> v1.0
 </code></pre>
 <h2 id="experiment-8">Experiment 8</h2>
 <p><strong>Cherry-pick a range of commits</strong></p>
-<pre><code class="language-bash">cd ~
-mkdir exp8 &amp;&amp; cd exp8
-git init
-echo &quot;hello&quot; &gt; file.txt
-git add .
-git commit -m &quot;first commit&quot;
-git branch -M main
-git checkout -b source-branch
-echo &quot;A&quot; &gt; a.txt
-git add .
-git commit -m &quot;commit A&quot;
-echo &quot;B&quot; &gt; b.txt
-git add .
-git commit -m &quot;commit B&quot;
-echo &quot;C&quot; &gt; c.txt
-git add .
-git commit -m &quot;commit C&quot;
-git checkout main
-# picks B and C (the last 2 commits)
-git cherry-pick source-branch~2..source-branch
-git --no-pager log --oneline
+<pre><code><span class="cmd">cd</span> ~
+<span class="cmd">mkdir</span> exp8 <span class="k">&amp;&amp;</span> <span class="cmd">cd</span> exp8
+<span class="cmd">git</span> <span class="sub">init</span>
+<span class="cmd">echo</span> <span class="s">"hello"</span> <span class="k">&gt;</span> file.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"first commit"</span>
+<span class="cmd">git</span> <span class="sub">branch</span> <span class="f">-M</span> main
+<span class="cmd">git</span> <span class="sub">checkout</span> <span class="f">-b</span> source-branch
+<span class="cmd">echo</span> <span class="s">"A"</span> <span class="k">&gt;</span> a.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"commit A"</span>
+<span class="cmd">echo</span> <span class="s">"B"</span> <span class="k">&gt;</span> b.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"commit B"</span>
+<span class="cmd">echo</span> <span class="s">"C"</span> <span class="k">&gt;</span> c.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"commit C"</span>
+<span class="cmd">git</span> <span class="sub">checkout</span> main
+<span class="c"># picks B and C (the last 2 commits)</span>
+<span class="cmd">git</span> <span class="sub">cherry-pick</span> source-branch~2..source-branch
+<span class="cmd">git</span> <span class="f">--no-pager</span> <span class="sub">log</span> <span class="f">--oneline</span>
 </code></pre>
 <h2 id="experiment-9">Experiment 9</h2>
 <p><strong>View details of a commit by its ID</strong></p>
-<pre><code class="language-bash">cd ~
-mkdir exp9 &amp;&amp; cd exp9
-git init
-echo &quot;hello&quot; &gt; file.txt
-git add .
-git commit -m &quot;first commit&quot;
-git branch -M main
-git --no-pager log --oneline
-# HEAD = latest commit; you can use any commit ID instead
-git --no-pager show HEAD
+<pre><code><span class="cmd">cd</span> ~
+<span class="cmd">mkdir</span> exp9 <span class="k">&amp;&amp;</span> <span class="cmd">cd</span> exp9
+<span class="cmd">git</span> <span class="sub">init</span>
+<span class="cmd">echo</span> <span class="s">"hello"</span> <span class="k">&gt;</span> file.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"first commit"</span>
+<span class="cmd">git</span> <span class="sub">branch</span> <span class="f">-M</span> main
+<span class="cmd">git</span> <span class="f">--no-pager</span> <span class="sub">log</span> <span class="f">--oneline</span>
+<span class="c"># HEAD = latest commit; you can use any commit ID instead</span>
+<span class="cmd">git</span> <span class="f">--no-pager</span> <span class="sub">show</span> HEAD
 </code></pre>
 <h2 id="experiment-10">Experiment 10</h2>
 <p><strong>List commits by author "user" between two dates</strong></p>
-<pre><code class="language-bash">cd ~
-mkdir exp10 &amp;&amp; cd exp10
-git init
-echo &quot;test&quot; &gt; a.txt
-git add .
-# sample commit dated inside the range
-GIT_COMMITTER_DATE=&quot;2024-01-15T10:00:00&quot; git commit -m &quot;january commit&quot; --author=&quot;user &lt;user@example.com&gt;&quot; --date=&quot;2024-01-15T10:00:00&quot;
-git --no-pager log --author=&quot;user&quot; --since=&quot;2024-01-01 00:00:00&quot; --until=&quot;2024-02-07 23:59:59&quot;
+<pre><code><span class="cmd">cd</span> ~
+<span class="cmd">mkdir</span> exp10 <span class="k">&amp;&amp;</span> <span class="cmd">cd</span> exp10
+<span class="cmd">git</span> <span class="sub">init</span>
+<span class="cmd">echo</span> <span class="s">"test"</span> <span class="k">&gt;</span> a.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="c"># sample commit dated inside the range</span>
+<span class="f">GIT_COMMITTER_DATE=</span><span class="s">"2024-01-15T10:00:00"</span> <span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"january commit"</span> <span class="f">--author=</span><span class="s">"user &lt;user@example.com&gt;"</span> <span class="f">--date=</span><span class="s">"2024-01-15T10:00:00"</span>
+<span class="cmd">git</span> <span class="f">--no-pager</span> <span class="sub">log</span> <span class="f">--author=</span><span class="s">"user"</span> <span class="f">--since=</span><span class="s">"2024-01-01 00:00:00"</span> <span class="f">--until=</span><span class="s">"2024-02-07 23:59:59"</span>
 </code></pre>
 <h2 id="experiment-11">Experiment 11</h2>
 <p><strong>Display the last five commits</strong></p>
-<pre><code class="language-bash">cd ~
-mkdir exp11 &amp;&amp; cd exp11
-git init
-echo &quot;file 1&quot; &gt; f1.txt
-git add .
-git commit -m &quot;commit 1&quot;
-echo &quot;file 2&quot; &gt; f2.txt
-git add .
-git commit -m &quot;commit 2&quot;
-echo &quot;file 3&quot; &gt; f3.txt
-git add .
-git commit -m &quot;commit 3&quot;
-echo &quot;file 4&quot; &gt; f4.txt
-git add .
-git commit -m &quot;commit 4&quot;
-echo &quot;file 5&quot; &gt; f5.txt
-git add .
-git commit -m &quot;commit 5&quot;
-echo &quot;file 6&quot; &gt; f6.txt
-git add .
-git commit -m &quot;commit 6&quot;
-git --no-pager log -n 5
+<pre><code><span class="cmd">cd</span> ~
+<span class="cmd">mkdir</span> exp11 <span class="k">&amp;&amp;</span> <span class="cmd">cd</span> exp11
+<span class="cmd">git</span> <span class="sub">init</span>
+<span class="cmd">echo</span> <span class="s">"file 1"</span> <span class="k">&gt;</span> f1.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"commit 1"</span>
+<span class="cmd">echo</span> <span class="s">"file 2"</span> <span class="k">&gt;</span> f2.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"commit 2"</span>
+<span class="cmd">echo</span> <span class="s">"file 3"</span> <span class="k">&gt;</span> f3.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"commit 3"</span>
+<span class="cmd">echo</span> <span class="s">"file 4"</span> <span class="k">&gt;</span> f4.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"commit 4"</span>
+<span class="cmd">echo</span> <span class="s">"file 5"</span> <span class="k">&gt;</span> f5.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"commit 5"</span>
+<span class="cmd">echo</span> <span class="s">"file 6"</span> <span class="k">&gt;</span> f6.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"commit 6"</span>
+<span class="cmd">git</span> <span class="f">--no-pager</span> <span class="sub">log</span> <span class="f">-n</span> 5
 </code></pre>
 <h2 id="experiment-12">Experiment 12</h2>
 <p><strong>Undo the changes of a commit</strong></p>
-<pre><code class="language-bash">cd ~
-mkdir exp12 &amp;&amp; cd exp12
-git init
-echo &quot;hello&quot; &gt; file.txt
-git add .
-git commit -m &quot;first commit&quot;
-git branch -M main
-echo &quot;mistake&quot; &gt; bad.txt
-git add .
-git commit -m &quot;bad commit&quot;
-# HEAD = latest commit; for a given ID use: git revert abc123
-git revert HEAD --no-edit
-ls
-git --no-pager log --oneline
+<pre><code><span class="cmd">cd</span> ~
+<span class="cmd">mkdir</span> exp12 <span class="k">&amp;&amp;</span> <span class="cmd">cd</span> exp12
+<span class="cmd">git</span> <span class="sub">init</span>
+<span class="cmd">echo</span> <span class="s">"hello"</span> <span class="k">&gt;</span> file.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"first commit"</span>
+<span class="cmd">git</span> <span class="sub">branch</span> <span class="f">-M</span> main
+<span class="cmd">echo</span> <span class="s">"mistake"</span> <span class="k">&gt;</span> bad.txt
+<span class="cmd">git</span> <span class="sub">add</span> .
+<span class="cmd">git</span> <span class="sub">commit</span> <span class="f">-m</span> <span class="s">"bad commit"</span>
+<span class="c"># HEAD = latest commit; for a given ID use: git revert abc123</span>
+<span class="cmd">git</span> <span class="sub">revert</span> HEAD <span class="f">--no-edit</span>
+<span class="cmd">ls</span>
+<span class="cmd">git</span> <span class="f">--no-pager</span> <span class="sub">log</span> <span class="f">--oneline</span>
 </code></pre>
-</main>
+</main></div>
 <a class="top" href="#">↑ Top</a>
 <script>
 document.querySelectorAll('pre').forEach(pre => {
