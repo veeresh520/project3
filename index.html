@@ -43,9 +43,9 @@ pre{font-size:15px}
 <span class="cmd">printf</span> <span class="s">"protocol=https\nhost=github.com\n\n"</span> <span class="k">|</span> <span class="cmd">git</span> <span class="sub">credential</span> reject
 </code></pre>
 <p>No output is normal. If the old account still shows up, open Control Panel &gt; Credential Manager &gt; Windows Credentials and remove <code>git:https://github.com</code>. In the browser, sign out of github.com.</p>
-<h3>2. Add my details</h3>
-<pre><code><span class="cmd">git</span> <span class="sub">config</span> <span class="f">--global</span> user.name <span class="s">"veeresh520"</span>
-<span class="cmd">git</span> <span class="sub">config</span> <span class="f">--global</span> user.email <span class="s">"167700794+veeresh520@users.noreply.github.com"</span>
+<h3>2. Add your details</h3>
+<pre><code><span class="cmd">git</span> <span class="sub">config</span> <span class="f">--global</span> user.name <span class="s">"YOUR_GITHUB_USERNAME"</span>
+<span class="cmd">git</span> <span class="sub">config</span> <span class="f">--global</span> user.email <span class="s">"YOUR_GITHUB_EMAIL"</span>
 <span class="cmd">git</span> <span class="sub">config</span> <span class="f">--global</span> <span class="f">--list</span>
 </code></pre>
 <h3>3. Before leaving</h3>

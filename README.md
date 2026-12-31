@@ -12,11 +12,11 @@ printf "protocol=https\nhost=github.com\n\n" | git credential reject
 
 No output is normal. If the old account still shows up, open Control Panel > Credential Manager > Windows Credentials and remove `git:https://github.com`. In the browser, sign out of github.com.
 
-### 2. Add my details
+### 2. Add your details
 
 ```bash
-git config --global user.name "veeresh520"
-git config --global user.email "167700794+veeresh520@users.noreply.github.com"
+git config --global user.name "YOUR_GITHUB_USERNAME"
+git config --global user.email "YOUR_GITHUB_EMAIL"
 git config --global --list
 ```
 
