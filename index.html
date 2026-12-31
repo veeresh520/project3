@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git Lab Experiments</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px 16px 80px}
+a{color:#58a6ff}
+h1{line-height:1.25}
+h2{margin-top:40px;padding-top:12px;border-top:1px solid #30363d}
+.code{position:relative;margin:12px 0}
+pre{margin:0;padding:44px 14px 14px;background:#161b22;border:1px solid #30363d;border-radius:8px;overflow-x:auto;font-size:14px}
+code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+button{position:absolute;top:8px;right:8px;padding:4px 12px;background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:6px;cursor:pointer}
+.top{position:fixed;right:16px;bottom:16px;background:#21262d;border:1px solid #30363d;border-radius:20px;padding:6px 14px;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Git Lab Experiments</h1>
+<h2>Setup on a college computer</h2>
+<h3>1. Log out the old account</h3>
+<pre><code class="language-bash">git config --global --unset-all user.name
+git config --global --unset-all user.email
+printf &quot;protocol=https\nhost=github.com\n\n&quot; | git credential reject
+</code></pre>
+<p>No output is normal. If the old account still shows up, open Control Panel &gt; Credential Manager &gt; Windows Credentials and remove <code>git:https://github.com</code>. In the browser, sign out of github.com.</p>
+<h3>2. Add my details</h3>
+<pre><code class="language-bash">git config --global user.name &quot;veeresh520&quot;
+git config --global user.email &quot;167700794+veeresh520@users.noreply.github.com&quot;
+git config --global --list
+</code></pre>
+<h3>3. Before leaving</h3>
+<p>Run step 1 again and sign out of github.com.</p>
+<h2>Index</h2>
+<ul>
+<li><a href="#experiment-1">Experiment 1</a>: Initialize a repo, add and commit a file</li>
+<li><a href="#experiment-2">Experiment 2</a>: Create files, branch and merge</li>
+<li><a href="#experiment-3">Experiment 3</a>: Stash changes, switch branches, apply the stash</li>
+<li><a href="#experiment-4">Experiment 4</a>: Clone a remote repository</li>
+<li><a href="#experiment-5">Experiment 5</a>: Fetch and rebase onto the remote branch</li>
+<li><a href="#experiment-6">Experiment 6</a>: Merge feature-branch into master with a custom message</li>
+<li><a href="#experiment-7">Experiment 7</a>: Create a lightweight tag v1.0</li>
+<li><a href="#experiment-8">Experiment 8</a>: Cherry-pick a range of commits</li>
+<li><a href="#experiment-9">Experiment 9</a>: View details of a commit by its ID</li>
+<li><a href="#experiment-10">Experiment 10</a>: List commits by author "user" between two dates</li>
+<li><a href="#experiment-11">Experiment 11</a>: Display the last five commits</li>
+<li><a href="#experiment-12">Experiment 12</a>: Undo the changes of a commit</li>
+</ul>
+<h2 id="experiment-1">Experiment 1</h2>
+<p><strong>Initialize a repo, add and commit a file</strong></p>
+<pre><code class="language-bash">cd ~
+mkdir exp1 &amp;&amp; cd exp1
+git init
+echo &quot;hello git&quot; &gt; lab1.txt
+git status
+git add lab1.txt
+git commit -m &quot;add lab1.txt&quot;
+git --no-pager log
+</code></pre>
+<h2 id="experiment-2">Experiment 2</h2>
+<p><strong>Create files, branch and merge</strong></p>
+<pre><code class="language-bash">cd ~
+mkdir exp2 &amp;&amp; cd exp2
+git init
+echo &quot;hello&quot; &gt; file.txt
+git add .
+git commit -m &quot;first commit&quot;
+git branch -M main
+git branch b1
+git branch b2
+git branch
+git checkout b1
+echo &quot;in branch b1&quot; &gt; b1.txt
+git add .
+git commit -m &quot;commit in b1&quot;
+git checkout b2
+echo &quot;in branch b2&quot; &gt; b2.txt
+git add .
+git commit -m &quot;commit in b2&quot;
+git checkout main
+git merge b1 --no-edit
+git merge b2 --no-edit
+git branch -d b1
+git branch -d b2
+git status
+git --no-pager log --oneline --graph
+</code></pre>
+<h2 id="experiment-3">Experiment 3</h2>
+<p><strong>Stash changes, switch branches, apply the stash</strong></p>
+<pre><code class="language-bash">cd ~
+mkdir exp3 &amp;&amp; cd exp3
+git init
+echo &quot;hello&quot; &gt; file.txt
+git add .
+git commit -m &quot;first commit&quot;
+git branch -M main
+git checkout -b feature
+echo &quot;work in progress&quot; &gt;&gt; file.txt
+git stash
+git stash list
+git checkout main
+git checkout feature
+git stash pop
+git status
+</code></pre>
+<h2 id="experiment-4">Experiment 4</h2>
+<p><strong>Clone a remote repository</strong></p>
+<pre><code class="language-bash">cd ~
+mkdir exp4 &amp;&amp; cd exp4
+git clone https://github.com/octocat/Hello-World.git
+cd Hello-World
+ls
+git remote -v
+</code></pre>
+<h2 id="experiment-5">Experiment 5</h2>
+<p><strong>Fetch and rebase onto the remote branch</strong></p>
+<pre><code class="language-bash">cd ~
+mkdir exp5 &amp;&amp; cd exp5
+# a local folder acts as the remote, so no token is needed
+git init --bare remote.git
+git clone remote.git mine
+cd mine
+echo &quot;hello&quot; &gt; file.txt
+git add .
+git commit -m &quot;first commit&quot;
+git branch -M main
+git push -u origin main
+cd ..
+git clone -b main remote.git friend
+cd friend
+echo &quot;friend change&quot; &gt; friend.txt
+git add .
+git commit -m &quot;friend commit&quot;
+git push origin main
+cd ../mine
+echo &quot;my change&quot; &gt; mine.txt
+git add .
+git commit -m &quot;my commit&quot;
+git fetch origin
+git rebase origin/main
+git --no-pager log --oneline
+</code></pre>
+<h2 id="experiment-6">Experiment 6</h2>
+<p><strong>Merge feature-branch into master with a custom message</strong></p>
+<pre><code class="language-bash">cd ~
+mkdir exp6 &amp;&amp; cd exp6
+git init
+echo &quot;hello&quot; &gt; file.txt
+git add .
+git commit -m &quot;first commit&quot;
+git branch -M master
+git checkout -b feature-branch
+echo &quot;in feature branch&quot; &gt; feature.txt
+git add .
+git commit -m &quot;feature work&quot;
+git checkout master
+git merge --no-ff feature-branch -m &quot;Merged feature-branch into master&quot;
+git --no-pager log --oneline --graph
+</code></pre>
+<h2 id="experiment-7">Experiment 7</h2>
+<p><strong>Create a lightweight tag v1.0</strong></p>
+<pre><code class="language-bash">cd ~
+mkdir exp7 &amp;&amp; cd exp7
+git init
+echo &quot;hello&quot; &gt; file.txt
+git add .
+git commit -m &quot;first commit&quot;
+git branch -M main
+git tag v1.0
+git tag
+git --no-pager show v1.0
+</code></pre>
+<h2 id="experiment-8">Experiment 8</h2>
+<p><strong>Cherry-pick a range of commits</strong></p>
+<pre><code class="language-bash">cd ~
+mkdir exp8 &amp;&amp; cd exp8
+git init
+echo &quot;hello&quot; &gt; file.txt
+git add .
+git commit -m &quot;first commit&quot;
+git branch -M main
+git checkout -b source-branch
+echo &quot;A&quot; &gt; a.txt
+git add .
+git commit -m &quot;commit A&quot;
+echo &quot;B&quot; &gt; b.txt
+git add .
+git commit -m &quot;commit B&quot;
+echo &quot;C&quot; &gt; c.txt
+git add .
+git commit -m &quot;commit C&quot;
+git checkout main
+# picks B and C (the last 2 commits)
+git cherry-pick source-branch~2..source-branch
+git --no-pager log --oneline
+</code></pre>
+<h2 id="experiment-9">Experiment 9</h2>
+<p><strong>View details of a commit by its ID</strong></p>
+<pre><code class="language-bash">cd ~
+mkdir exp9 &amp;&amp; cd exp9
+git init
+echo &quot;hello&quot; &gt; file.txt
+git add .
+git commit -m &quot;first commit&quot;
+git branch -M main
+git --no-pager log --oneline
+# HEAD = latest commit; you can use any commit ID instead
+git --no-pager show HEAD
+</code></pre>
+<h2 id="experiment-10">Experiment 10</h2>
+<p><strong>List commits by author "user" between two dates</strong></p>
+<pre><code class="language-bash">cd ~
+mkdir exp10 &amp;&amp; cd exp10
+git init
+echo &quot;test&quot; &gt; a.txt
+git add .
+# sample commit dated inside the range
+GIT_COMMITTER_DATE=&quot;2024-01-15T10:00:00&quot; git commit -m &quot;january commit&quot; --author=&quot;user &lt;user@example.com&gt;&quot; --date=&quot;2024-01-15T10:00:00&quot;
+git --no-pager log --author=&quot;user&quot; --since=&quot;2024-01-01 00:00:00&quot; --until=&quot;2024-02-07 23:59:59&quot;
+</code></pre>
+<h2 id="experiment-11">Experiment 11</h2>
+<p><strong>Display the last five commits</strong></p>
+<pre><code class="language-bash">cd ~
+mkdir exp11 &amp;&amp; cd exp11
+git init
+echo &quot;file 1&quot; &gt; f1.txt
+git add .
+git commit -m &quot;commit 1&quot;
+echo &quot;file 2&quot; &gt; f2.txt
+git add .
+git commit -m &quot;commit 2&quot;
+echo &quot;file 3&quot; &gt; f3.txt
+git add .
+git commit -m &quot;commit 3&quot;
+echo &quot;file 4&quot; &gt; f4.txt
+git add .
+git commit -m &quot;commit 4&quot;
+echo &quot;file 5&quot; &gt; f5.txt
+git add .
+git commit -m &quot;commit 5&quot;
+echo &quot;file 6&quot; &gt; f6.txt
+git add .
+git commit -m &quot;commit 6&quot;
+git --no-pager log -n 5
+</code></pre>
+<h2 id="experiment-12">Experiment 12</h2>
+<p><strong>Undo the changes of a commit</strong></p>
+<pre><code class="language-bash">cd ~
+mkdir exp12 &amp;&amp; cd exp12
+git init
+echo &quot;hello&quot; &gt; file.txt
+git add .
+git commit -m &quot;first commit&quot;
+git branch -M main
+echo &quot;mistake&quot; &gt; bad.txt
+git add .
+git commit -m &quot;bad commit&quot;
+# HEAD = latest commit; for a given ID use: git revert abc123
+git revert HEAD --no-edit
+ls
+git --no-pager log --oneline
+</code></pre>
+</main>
+<a class="top" href="#">↑ Top</a>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const box = document.createElement('div');
+  box.className = 'code';
+  pre.replaceWith(box);
+  const btn = document.createElement('button');
+  btn.textContent = 'Copy';
+  btn.onclick = () => navigator.clipboard.writeText(pre.textContent)
+    .then(() => btn.textContent = 'Copied', () => btn.textContent = 'Copy failed')
+    .finally(() => setTimeout(() => btn.textContent = 'Copy', 1500));
+  box.append(pre, btn);
+});
+</script>
+</body>
+</html>
